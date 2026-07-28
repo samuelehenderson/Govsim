@@ -1,0 +1,5 @@
+node_modules/
+package-lock.json
+*.log
+# Screenshots produced by the browser smoke test
+tests/browser/*.png

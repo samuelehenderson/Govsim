@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Astoria — a government simulator</title>
+    <meta
+      name="description"
+      content="Run a country for twelve years. Set policy across crime, justice, immigration, the economy and public services, hire the workforce to deliver it, and find out what it actually costs."
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234c8dff'/%3E%3Cpath d='M16 6 L26 12 v3 H6 v-3 Z M9 17 h3 v7 H9 Z M14.5 17 h3 v7 h-3 Z M20 17 h3 v7 h-3 Z M6 26 h20 v2 H6 Z' fill='white'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="root">
+      <noscript>
+        <p style="padding: 24px; font-family: system-ui, sans-serif">
+          This simulation runs entirely in your browser and needs JavaScript enabled.
+        </p>
+      </noscript>
+    </div>
+
+    <script type="module">
+      import { startApp } from './src/ui/app.js';
+
+      const root = document.getElementById('root');
+      try {
+        startApp(root);
+      } catch (error) {
+        console.error(error);
+        root.innerHTML = `
+          <div style="padding:32px;max-width:60ch;margin:0 auto;font-family:system-ui,sans-serif;line-height:1.5">
+            <h1 style="font-size:18px">The game failed to start</h1>
+            <p>This usually means the files were opened directly from disk with a browser that blocks
+            JavaScript modules over <code>file://</code>.</p>
+            <p>Serve the folder over HTTP instead — for example, run
+            <code>python3 -m http.server</code> in the project directory and open
+            <a href="http://localhost:8000">localhost:8000</a>.</p>
+            <pre style="white-space:pre-wrap;color:#a33">${String(error?.stack ?? error)}</pre>
+          </div>`;
+      }
+    </script>
+  </body>
+</html>
